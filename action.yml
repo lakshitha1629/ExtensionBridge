@@ -1,0 +1,58 @@
+name: ExtensionBridge Chrome Web Store Publisher
+description: Validate a Chrome package, verify credentials, upload, and submit for review with the Chrome Web Store v2 API.
+branding:
+  icon: package
+  color: purple
+inputs:
+  mode:
+    description: dry-run, verify, upload, submit, or stage
+    default: dry-run
+  package:
+    description: Path to the ZIP package
+  publisher-id:
+    description: Chrome Web Store publisher ID
+  item-id:
+    description: Chrome Web Store item ID
+  client-id:
+    description: Google OAuth client ID
+  client-secret:
+    description: Google OAuth client secret
+  refresh-token:
+    description: Google OAuth refresh token
+  workload-provider:
+    description: Google Cloud workload identity provider resource name
+  service-account:
+    description: Google Cloud service account email
+outputs:
+  state:
+    description: Deployment or provider state
+    value: ${{ steps.publish.outputs.state }}
+  version:
+    description: Validated package version
+    value: ${{ steps.publish.outputs.version }}
+  sha256:
+    description: Validated package SHA-256
+    value: ${{ steps.publish.outputs.sha256 }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '24'
+    - name: Install locked publisher dependencies
+      shell: bash
+      run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+    - name: Run Chrome Web Store publisher
+      id: publish
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/packages/publisher-action/run.ts"
+      env:
+        BRIDGE_MODE: ${{ inputs.mode }}
+        BRIDGE_PACKAGE: ${{ inputs.package }}
+        BRIDGE_PUBLISHER: ${{ inputs.publisher-id }}
+        BRIDGE_ITEM: ${{ inputs.item-id }}
+        BRIDGE_CLIENT_ID: ${{ inputs.client-id }}
+        BRIDGE_CLIENT_SECRET: ${{ inputs.client-secret }}
+        BRIDGE_REFRESH_TOKEN: ${{ inputs.refresh-token }}
+        BRIDGE_IDENTITY_PROVIDER: ${{ inputs.workload-provider }}
+        BRIDGE_SERVICE_ACCOUNT: ${{ inputs.service-account }}

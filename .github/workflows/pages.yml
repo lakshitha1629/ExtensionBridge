@@ -1,0 +1,47 @@
+name: Documentation site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: extensionbridge-docs
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - name: Set public URLs
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          for name in ('index.html', 'robots.txt', 'sitemap.xml'):
+              path = Path('website') / name
+              content = path.read_text(encoding='utf-8')
+              for variable in ('PAGES_URL', 'REPOSITORY_URL'):
+                  content = content.replace(f'__{variable}__', os.environ[variable].rstrip('/'))
+              path.write_text(content, encoding='utf-8')
+          PY
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: website
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

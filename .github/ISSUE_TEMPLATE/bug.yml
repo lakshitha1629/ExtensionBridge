@@ -1,0 +1,17 @@
+name: Bug report
+description: Report an ExtensionBridge failure
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Use synthetic IDs and redact private repository details and credentials.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: ExtensionBridge and Node.js versions

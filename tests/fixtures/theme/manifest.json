@@ -1,0 +1,6 @@
+{
+  "manifest_version": 3,
+  "name": "Dawn Theme",
+  "version": "1.2.3",
+  "theme": { "colors": { "frame": [35, 30, 58], "toolbar": [232, 226, 247] } }
+}

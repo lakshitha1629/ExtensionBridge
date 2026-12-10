@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: __PAGES_URL__/sitemap.xml

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local-first, open-source dashboard for deploying Chrome extensions and themes through GitHub Actions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ExtensionBridge">
+  <meta property="og:description" content="Connect. Build. Publish. Automatically.">
+  <meta property="og:url" content="__PAGES_URL__/">
+  <link rel="canonical" href="__PAGES_URL__/">
+  <link rel="stylesheet" href="./style.css">
+  <title>ExtensionBridge – Chrome Web Store deployment with GitHub Actions</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ExtensionBridge","applicationCategory":"DeveloperApplication","url":"__PAGES_URL__/","codeRepository":"__REPOSITORY_URL__","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="nav"><a class="brand" href="./">ExtensionBridge</a><nav aria-label="Site"><a href="#install">Install</a><a href="#how-it-works">How it works</a><a href="__REPOSITORY_URL__">GitHub</a></nav></header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Connect. Build.<br>Publish. Automatically.</h1>
+        <p>Configure Chrome extension and theme deployments in a local dashboard. Build and verify the package on GitHub Actions before publishing.</p>
+        <a class="button" href="#install">Install ExtensionBridge</a><a class="button secondary" href="__REPOSITORY_URL__">View source ↗</a>
+      </div>
+      <aside class="quick-start" aria-labelledby="quick-start">
+        <h2 id="quick-start">Your first dry run</h2>
+        <ol>
+          <li><strong>Connect GitHub</strong><span>Choose the repositories your app can access.</span></li>
+          <li><strong>Preview a workflow</strong><span>Review the build directory and package settings.</span></li>
+          <li><strong>Verify the ZIP</strong><span>Check the package inventory and SHA-256 in GitHub Actions.</span></li>
+        </ol>
+        <a href="__REPOSITORY_URL__/blob/HEAD/docs/setup.md">GitHub App setup ↗</a>
+      </aside>
+    </section>
+    <section id="how-it-works">
+      <h2>How it works</h2>
+      <div class="features">
+        <article><h3>Connect your repositories</h3><p>Install your GitHub App on selected public or private repositories and sign in to authorize access.</p></article>
+        <article><h3>Review the workflow</h3><p>Detect the project, pick a branch, and review your dry-run workflow in a configuration pull request.</p></article>
+        <article><h3>Publish from GitHub</h3><p>Verify the package, configure your publishing environment, and let GitHub Actions run independently of your computer.</p></article>
+      </div>
+    </section>
+    <section id="install">
+      <h2>Install locally</h2>
+      <p>Install Node.js 24 LTS or newer, then run these commands.</p>
+      <pre><code>git clone __REPOSITORY_URL__.git
+cd ExtensionBridge
+npm ci
+npm run build
+npm start</code></pre>
+      <p>Open the local dashboard at <a href="http://127.0.0.1:4317">127.0.0.1:4317</a>.</p>
+      <div class="links"><a href="__REPOSITORY_URL__/blob/HEAD/docs/setup.md">Account setup</a><a href="__REPOSITORY_URL__/blob/HEAD/docs/publishing.md">Publishing guide</a><a href="__REPOSITORY_URL__/blob/HEAD/CONTRIBUTING.md">Contribute</a></div>
+    </section>
+    <section>
+      <h2>Security and privacy</h2>
+      <p>The dashboard is served on your computer. It stores item and pipeline metadata locally and keeps provider tokens in memory. The public website contains project information and documentation.</p>
+      <p><a href="__REPOSITORY_URL__/blob/HEAD/SECURITY.md">Security policy and private reporting</a></p>
+    </section>
+    <section>
+      <h2>Frequently asked questions</h2>
+      <details><summary>Can I connect a private repository?</summary><p>Yes. Install your GitHub App on the selected repository and use a GitHub account with the required permissions.</p></details>
+      <details><summary>Can I create a new Chrome Web Store listing?</summary><p>Create the initial item in the Developer Dashboard. Then register it in ExtensionBridge to configure later updates.</p></details>
+      <details><summary>Will deployments run with the dashboard closed?</summary><p>Yes. GitHub Actions runs the merged workflow using the selected triggers and GitHub environment.</p></details>
+    </section>
+  </main>
+  <footer>MIT licensed · Independent open-source project</footer>
+</body>
+</html>
